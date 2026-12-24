@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AZIZ_Tech – Accessoires, ordinateurs et électroménager</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#0f1b2d;--mu:#62708a;--ac:#ff7a1a;--nv:#0f2747;--bd:#e1e6ef;--ok:#14804a;--no:#c62828;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1322;--card:#14213a;--tx:#eaf0fb;--mu:#93a3c0;--bd:#24344f;--nv:#1b3a66;--ok:#4cc38a;--no:#ff7b72}}
+:root[data-theme="dark"]{--bg:#0b1322;--card:#14213a;--tx:#eaf0fb;--mu:#93a3c0;--bd:#24344f;--nv:#1b3a66;--ok:#4cc38a;--no:#ff7b72}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--f);max-width:960px;margin-inline:auto;padding-bottom:40px}
+header{background:var(--nv);color:#fff;padding:14px 16px 16px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:800;font-size:22px}.logo em{font-style:normal;color:var(--ac)}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;padding:8px 12px;font:600 14px var(--f);cursor:pointer}
+.sr{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:0;font:16px var(--f);background:#fff;color:#0f1b2d}
+main{padding:0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
+.chip{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 14px;font:600 13px var(--f);cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+select,input,textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:16px var(--f)}
+.bar select{width:auto;font-size:14px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.im{height:96px;display:grid;place-items:center;font-size:46px;cursor:pointer}
+.im img{width:100%;height:100%;object-fit:cover}.fr{display:flex;gap:8px}.fr>div{flex:1;min-width:0}.pv{height:110px;border-radius:12px;background:var(--bd);display:grid;place-items:center;overflow:hidden;color:var(--mu);font-size:13px;margin-bottom:8px}.pv img{width:100%;height:100%;object-fit:cover}.c0{background:linear-gradient(135deg,#ffd9bd,#ffb27a)}.c1{background:linear-gradient(135deg,#cfe0ff,#9bbcff)}.c2{background:linear-gradient(135deg,#c9f0e0,#8fdcbb)}.c3{background:linear-gradient(135deg,#e6d6ff,#c4a6ff)}
+.pb{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pn{font-weight:600;font-size:14px;line-height:1.25;cursor:pointer}
+.pbar{background:var(--nv);color:#fff;text-align:center;font-weight:800;font-size:16px;padding:10px 6px;letter-spacing:.2px}.pr{font-weight:800;color:var(--ac);font-size:16px}
+.mu{color:var(--mu);font-size:12.5px}.ok{color:var(--ok)}.no{color:var(--no)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 14px;font:700 14px var(--f);cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.4}.btn.al{background:var(--bd);color:var(--tx)}.btn.rd{background:var(--no)}.btn.sm{padding:6px 10px;font-size:12px}
+#sheet{position:fixed;inset:0;background:rgba(5,12,25,.55);display:none;z-index:20;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+.pn2{background:var(--bg);width:100%;max-width:600px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.hd h2{margin:0;font-size:20px}
+.ln{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0}
+.ln .em{font-size:28px}.g{flex:1}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;cursor:pointer}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.row{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.tot{font-weight:800;font-size:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.st{display:inline-block;border-radius:10px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--bd)}
+.big{font-size:30px;font-weight:800;color:var(--ac)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp .card b{display:block;font-size:22px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#0f1b2d;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;z-index:30;display:none}
+.loc{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:14px;padding:12px;margin-top:14px;font-size:14px;line-height:1.4}.note{text-align:center;color:var(--mu);font-size:12px;margin:20px 0}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo"><em>AZIZ</em>_Tech</div><div><button class="ib" data-act="cart">🛒 <span id="cn">0</span></button> <button class="ib" data-act="adm">⚙️</button></div></div>
+<input class="sr" id="sr" type="search" placeholder="Rechercher un produit…"></header>
+<main><div class="loc">📍 Nous sommes situés au grand marché de Bobo, en face du marché de l’igname.</div><div class="chips" id="chips"></div>
+<div class="bar"><span class="mu" id="cnt"></span><select id="so"><option value="">Trier</option><option value="a">Prix croissant</option><option value="d">Prix décroissant</option></select></div>
+<div class="grid" id="grid"></div>
+<div class="note" id="mode"></div></main>
+<div id="sheet"><div class="pn2" id="pn"></div></div><div id="toast"></div>
+<script>
+/* ====== CONFIGURATION : à modifier ====== */
+const CFG={SUPABASE_URL:"https://gjghmrnymzjndjpiqgjg.supabase.co",SUPABASE_KEY:"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_lJlXpQe8lfzovB54Lz-Ztw_Eb1YnaEZ",ADMIN_PIN:"1234",WA:"22607770511"};
+/* ======================================== */
+const CATS=["Tous","Téléphonie","Ordinateurs","Froid","Audio & TV"];
+const FEES={"Bobo-Dioulasso":1000,"Ouagadougou":3500,"Autre ville":5000};
+const SEED=[
+{id:1,n:"Coque antichoc smartphone",c:"Téléphonie",p:3500,s:40,e:"📱",d:"Protection renforcée, compatible plusieurs modèles."},
+{id:2,n:"Chargeur rapide 25 W",c:"Téléphonie",p:8000,s:25,e:"⚡",d:"Charge rapide, prise standard, câble non inclus."},
+{id:3,n:"Câble USB-C 1 m",c:"Téléphonie",p:2500,s:60,e:"🔌",d:"Câble renforcé, charge et transfert de données."},
+{id:4,n:"Batterie externe 20 000 mAh",c:"Téléphonie",p:15000,s:15,e:"🔋",d:"Recharge plusieurs fois un smartphone, 2 ports USB."},
+{id:5,n:"Smartphone Android 128 Go",c:"Téléphonie",p:95000,s:8,e:"📲",d:"Écran 6,5 pouces, double SIM, garantie 6 mois."},
+{id:6,n:"Ordinateur portable 15″ Core i5",c:"Ordinateurs",p:285000,s:5,e:"💻",d:"8 Go de RAM, SSD 256 Go, Windows, garantie 1 an."},
+{id:7,n:"Souris sans fil",c:"Ordinateurs",p:4500,s:30,e:"🖱️",d:"Récepteur USB, pile incluse."},
+{id:8,n:"Clavier AZERTY",c:"Ordinateurs",p:9000,s:20,e:"⌨️",d:"Clavier USB silencieux, disposition française."},
+{id:9,n:"Réfrigérateur 2 portes 250 L",c:"Froid",p:210000,s:4,e:"🧊",d:"Classe énergétique A+, garantie 1 an."},
+{id:10,n:"Congélateur coffre 200 L",c:"Froid",p:175000,s:3,e:"❄️",d:"Idéal commerce et famille, faible consommation."},
+{id:11,n:"Écouteurs Bluetooth",c:"Audio & TV",p:12000,s:18,e:"🎧",d:"Autonomie 20 h, micro intégré."},
+{id:12,n:"Télévision LED 43″",c:"Audio & TV",p:145000,s:6,e:"📺",d:"Full HD, 2 ports HDMI, TNT intégrée."}];
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=n=>Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" F";
+const L={get(k){try{return JSON.parse(localStorage.getItem("ft_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("ft_"+k,JSON.stringify(v))}catch(e){}}};
+const SB=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY);let token=null;
+async function api(path,o={}){const r=await fetch(CFG.SUPABASE_URL+path,{...o,headers:{apikey:CFG.SUPABASE_KEY,...((token||!CFG.SUPABASE_KEY.startsWith("sb_"))?{Authorization:"Bearer "+(token||CFG.SUPABASE_KEY)}:{}),"Content-Type":"application/json",...(o.headers||{})}});
+if(!r.ok)throw new Error((await r.text())||r.status);const t=await r.text();return t?JSON.parse(t):null}
+/* ====== COUCHE BASE DE DONNÉES ====== */
+const DB={
+async products(){if(SB)return api("/rest/v1/products?select=*&order=id");let p=L.get("products");if(!p){p=SEED;L.set("products",p)}return p},
+async saveProduct(p){if(SB){const b=JSON.stringify(p);return p.id?api("/rest/v1/products?id=eq."+p.id,{method:"PATCH",body:b}):api("/rest/v1/products",{method:"POST",body:b})}
+let a=await this.products();if(p.id)a=a.map(x=>x.id===p.id?p:x);else{p.id=Date.now();a.push(p)}L.set("products",a)},
+async delProduct(id){if(SB)return api("/rest/v1/products?id=eq."+id,{method:"DELETE"});L.set("products",(await this.products()).filter(x=>x.id!==id))},
+async placeOrder(o){if(SB)return api("/rest/v1/rpc/place_order",{method:"POST",body:JSON.stringify({o})});
+const a=await this.products();for(const it of o.items){const p=a.find(x=>x.id===it.id);if(!p||p.s<it.q)throw new Error("Stock insuffisant pour "+it.n);}
+o.items.forEach(it=>{a.find(x=>x.id===it.id).s-=it.q});L.set("products",a);const os=L.get("orders")||[];os.unshift({...o,status:"Nouvelle",created_at:new Date().toISOString()});L.set("orders",os)},
+async orders(){if(SB)return api("/rest/v1/orders?select=*&order=created_at.desc");return L.get("orders")||[]},
+async setStatus(ref,st){if(SB)return api("/rest/v1/orders?ref=eq."+encodeURIComponent(ref),{method:"PATCH",body:JSON.stringify({status:st})});L.set("orders",(L.get("orders")||[]).map(o=>o.ref===ref?{...o,status:st}:o))},
+async login(id,pw){if(SB){const r=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:id,password:pw})});token=r.access_token;return true}return pw===CFG.ADMIN_PIN}};
+/* ====== ÉTAT ====== */
+let pimg="",P=[],cart=L.get("cart")||{},cat="Tous",q="",sort="",admin=false,tab="orders",edit=null;
+const saveCart=()=>{L.set("cart",cart);$("#cn").textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",1800)};
+const open=h=>{$("#pn").innerHTML=h;$("#sheet").classList.add("on")},close=()=>$("#sheet").classList.remove("on");
+const ci=c=>Math.max(0,CATS.indexOf(c)-1)%4;
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:esc(p.e);
+async function load(){try{P=await DB.products()}catch(e){P=[];toast("Erreur de chargement : "+e.message)}render()}
+function render(){
+$("#chips").innerHTML=CATS.map(c=>`<button class="chip ${cat===c?"on":""}" data-act="cat" data-v="${esc(c)}">${esc(c)}</button>`).join("");
+let l=P.filter(p=>(cat==="Tous"||p.c===cat)&&(p.n+" "+p.c).toLowerCase().includes(q.toLowerCase()));
+if(sort)l.sort((a,b)=>sort==="a"?a.p-b.p:b.p-a.p);
+$("#cnt").textContent=l.length+" produit(s)";
+$("#grid").innerHTML=l.map(p=>`<div class="pc"><div class="im c${ci(p.c)}" data-act="open" data-id="${p.id}">${pic(p)}</div><div class="pb"><div class="pn" data-act="open" data-id="${p.id}">${esc(p.n)}</div><div class="mu ${p.s>0?(p.s<=3?"no":"ok"):"no"}">${p.s<=0?"Rupture de stock":p.s<=3?"Plus que "+p.s:"En stock"}</div><button class="btn sm" data-act="add" data-id="${p.id}" ${p.s>0?"":"disabled"}>Ajouter</button></div><div class="pbar">${F(p.p)}</div></div>`).join("")||'<div class="card mu">Aucun produit trouvé.</div>';
+$("#mode").textContent=SB?"Base de données en ligne connectée":"Mode démonstration : données enregistrées sur cet appareil";saveCart()}
+function prod(id){const p=P.find(x=>x.id===id);open(`<div class="hd"><h2>${esc(p.n)}</h2><button class="ib" style="background:var(--bd);color:var(--tx)" data-act="close">✕</button></div><div class="im c${ci(p.c)}" style="border-radius:16px;height:130px;font-size:64px;overflow:hidden">${pic(p)}</div><div class="row"><span class="pr">${F(p.p)}</span><span class="mu ${p.s>0?"ok":"no"}">${p.s>0?p.s+" en stock":"Rupture"}</span></div><p>${esc(p.d)}</p><button class="btn" style="width:100%" data-act="add" data-id="${p.id}" ${p.s>0?"":"disabled"}>Ajouter au panier</button>`)}
+function cartSheet(){const ids=Object.keys(cart).map(Number).filter(i=>P.some(p=>p.id===i)),sub=ids.reduce((s,i)=>s+P.find(p=>p.id===i).p*cart[i],0);
+open(`<div class="hd"><h2>Mon panier</h2><button class="ib" style="background:var(--bd);color:var(--tx)" data-act="close">✕</button></div>`+(ids.length?ids.map(i=>{const p=P.find(x=>x.id===i);return `<div class="ln"><span class="em">${esc(p.e)}</span><div class="g"><b>${esc(p.n)}</b><div class="mu">${F(p.p)}</div></div><div class="qty"><button data-act="dec" data-id="${i}">−</button><b>${cart[i]}</b><button data-act="inc" data-id="${i}">+</button></div></div>`}).join("")+`
+<label>Nom complet</label><input id="f_nom" autocomplete="name"><label>Téléphone</label><input id="f_tel" type="tel" autocomplete="tel" placeholder="70 00 00 00"><label>Ville</label><select id="f_ville" data-sub="${sub}">${Object.keys(FEES).map(v=>`<option>${v}</option>`).join("")}</select><label>Adresse / quartier</label><input id="f_adr"><label>Paiement</label><select id="f_pay"><option>Orange Money</option><option>Moov Money</option><option>Paiement à la livraison</option></select>
+<div class="row" style="margin-top:14px"><span>Sous-total</span><b>${F(sub)}</b></div><div class="row"><span>Livraison</span><b id="fee">${F(FEES["Bobo-Dioulasso"])}</b></div><div class="row tot"><span>Total</span><span id="tt">${F(sub+FEES["Bobo-Dioulasso"])}</span></div><button class="btn" style="width:100%" data-act="order">Confirmer la commande</button>`:'<div class="card mu">Ton panier est vide.</div>'))}
+async function order(){const v=id=>$("#"+id).value.trim(),ids=Object.keys(cart).map(Number).filter(i=>P.some(p=>p.id===i));
+if(!v("f_nom")||v("f_tel").replace(/\D/g,"").length<8||!v("f_adr"))return toast("Remplis le nom, un téléphone valide et l’adresse");
+const items=ids.map(i=>{const p=P.find(x=>x.id===i);return{id:i,n:p.n,p:p.p,q:cart[i]}}),fee=FEES[v("f_ville")],sub=items.reduce((s,i)=>s+i.p*i.q,0);
+const o={ref:"FT-"+Math.floor(10000+Math.random()*90000),client:{nom:v("f_nom"),tel:v("f_tel"),ville:v("f_ville"),adr:v("f_adr")},items,fee,total:sub+fee,pay:v("f_pay")};
+try{await DB.placeOrder(o)}catch(e){return toast(e.message.slice(0,90))}
+cart={};saveCart();await load();
+const m=`Bonjour AZIZ_Tech, commande ${o.ref} : ${items.map(i=>i.q+" × "+i.n).join(", ")}. Total ${F(o.total)} (${o.pay}).`;
+open(`<div style="text-align:center"><div style="font-size:48px">✅</div><h2>Commande enregistrée</h2><div class="big">${o.ref}</div><p class="mu">Total : <b>${F(o.total)}</b> · ${esc(o.pay)}<br>Nous te contactons au ${esc(o.client.tel)} pour confirmer la livraison.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CFG.WA}?text=${encodeURIComponent(m)}">Envoyer sur WhatsApp</a> <button class="btn al" data-act="close">Fermer</button></div>`)}
+/* ====== ADMIN ====== */
+async function adminSheet(){
+if(!admin)return open(`<div class="hd"><h2>Espace gérant</h2><button class="ib" style="background:var(--bd);color:var(--tx)" data-act="close">✕</button></div>${SB?'<label>Email</label><input id="a_id" type="email">':""}<label>${SB?"Mot de passe":"Code PIN (démo : 1234)"}</label><input id="a_pw" type="password"><button class="btn" style="width:100%;margin-top:12px" data-act="login">Connexion</button>`);
+let body="";
+if(tab==="orders"){let os=[];try{os=await DB.orders()}catch(e){toast("Commandes : "+e.message.slice(0,80))}
+body=os.map(o=>`<div class="card"><div class="row"><b>${esc(o.ref)}</b><span class="st">${esc(o.status)}</span></div><div class="mu">${esc(o.client.nom)} · ${esc(o.client.tel)} · ${esc(o.client.ville)}<br>${esc(o.client.adr)}<br>${o.items.map(i=>i.q+" × "+esc(i.n)).join(", ")}</div><div class="row"><b>${F(o.total)}</b><span class="mu">${esc(o.pay)}</span></div><div>${["Confirmée","Livrée","Annulée"].map(s=>`<button class="btn sm al" data-act="status" data-ref="${esc(o.ref)}" data-v="${s}">${s}</button>`).join(" ")}</div></div>`).join("")||'<div class="card mu">Aucune commande pour l’instant.</div>';
+body=`<div class="kp"><div class="card"><span class="mu">Commandes</span><b>${os.length}</b></div><div class="card"><span class="mu">Chiffre d’affaires</span><b>${F(os.filter(o=>o.status!=="Annulée").reduce((s,o)=>s+o.total,0))}</b></div></div>`+body}
+else{const e=edit?P.find(p=>p.id===edit):{n:"",c:"Téléphonie",p:"",s:"",e:"📦",d:"",img:""};pimg=e.img||"";
+body=`<div class="card"><b>${edit?"Modifier":"Ajouter"} un produit</b><label>Nom</label><input id="p_n" value="${esc(e.n)}"><label>Catégorie</label><select id="p_c">${CATS.slice(1).map(c=>`<option ${c===e.c?"selected":""}>${c}</option>`).join("")}</select><div class="fr"><div><label>Prix (F)</label><input id="p_p" type="text" inputmode="numeric" placeholder="15000" value="${esc(e.p)}"></div><div><label>Stock</label><input id="p_s" type="text" inputmode="numeric" placeholder="10" value="${esc(e.s)}"></div><div><label>Emoji</label><input id="p_e" value="${esc(e.e)}"></div></div><label>Description</label><input id="p_d" value="${esc(e.d)}"><label>Photo du produit</label><div class="pv" id="p_pv">${e.img?`<img src="${esc(e.img)}" alt="">`:"Aucune photo"}</div><input id="p_f" type="file" accept="image/*"><button class="btn sm al" style="margin-top:6px" data-act="nopic">Retirer la photo</button><button class="btn" style="width:100%;margin-top:10px" data-act="save">Enregistrer</button></div>`+P.map(p=>`<div class="ln"><span class="em">${esc(p.e)}</span><div class="g"><b>${esc(p.n)}</b><div class="mu">${F(p.p)} · stock ${p.s}</div></div><button class="btn sm al" data-act="edit" data-id="${p.id}">✎</button> <button class="btn sm rd" data-act="del" data-id="${p.id}">🗑</button></div>`).join("")}
+open(`<div class="hd"><h2>Espace gérant</h2><button class="ib" style="background:var(--bd);color:var(--tx)" data-act="close">✕</button></div><div class="tabs"><button class="chip ${tab==="orders"?"on":""}" data-act="tab" data-v="orders">Commandes</button><button class="chip ${tab==="prods"?"on":""}" data-act="tab" data-v="prods">Produits</button></div>`+body)}
+/* ====== ÉVÉNEMENTS ====== */
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-act]");if(!t){if(e.target.id==="sheet")close();return}
+const a=t.dataset.act,id=+t.dataset.id,d=t.dataset;
+if(a==="nopic"){pimg="";$("#p_pv").textContent="Aucune photo"}if(a==="cat"){cat=d.v;render()}
+if(a==="open")prod(id);
+if(a==="close")close();
+if(a==="add"){const p=P.find(x=>x.id===id);if(p&&(cart[id]||0)<p.s){cart[id]=(cart[id]||0)+1;saveCart();toast("Ajouté au panier ✓")}else toast("Stock maximum atteint")}
+if(a==="cart")cartSheet();
+if(a==="inc"){const p=P.find(x=>x.id===id);if(cart[id]<p.s)cart[id]++;saveCart();cartSheet()}
+if(a==="dec"){cart[id]--;if(cart[id]<=0)delete cart[id];saveCart();cartSheet()}
+if(a==="order")order();
+if(a==="adm")adminSheet();
+if(a==="login"){try{admin=await DB.login(SB?$("#a_id").value:"",$("#a_pw").value)}catch(x){admin=false}admin?adminSheet():toast("Identifiants incorrects")}
+if(a==="tab"){tab=d.v;edit=null;adminSheet()}
+if(a==="status"){await DB.setStatus(d.ref,d.v);adminSheet()}
+if(a==="edit"){edit=id;adminSheet()}
+if(a==="del"){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="Sûr ?";return}await DB.delProduct(id);await load();adminSheet()}
+if(a==="save"){const v=k=>$("#p_"+k).value.trim();const num=k=>parseInt(v(k).replace(/\D/g,""),10)||0;if(!v("n"))return toast("Écris le nom du produit");if(num("p")<=0)return toast("Écris le prix en chiffres (ex : 15000)");
+const p={n:v("n"),c:v("c"),p:num("p"),s:num("s"),e:v("e")||"📦",d:v("d"),img:pimg};if(edit)p.id=edit;
+try{await DB.saveProduct(p)}catch(x){return toast(x.message.slice(0,80))}edit=null;await load();toast("Produit enregistré ✓");adminSheet()}});
+function shrink(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);pimg=c.toDataURL("image/jpeg",.72);$("#p_pv").innerHTML=`<img src="${pimg}" alt="">`};im.onerror=()=>toast("Image illisible");im.src=r.result};r.readAsDataURL(f)}
+document.addEventListener("change",e=>{if(e.target.id==="p_f"){shrink(e.target.files[0]);return}if(e.target.id==="f_ville"){const f=FEES[e.target.value],s=+e.target.dataset.sub;$("#fee").textContent=F(f);$("#tt").textContent=F(s+f)}});
+$("#sr").oninput=e=>{q=e.target.value;render()};$("#so").onchange=e=>{sort=e.target.value;render()};
+load();
+</script>
+</body>
+</html>
